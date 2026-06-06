@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Ingreso de Mercadería</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/estilo.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Ingreso de Mercadería</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/estilo.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- MENU LATERAL -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        SERVIMOTOR
+    </div>
+
+    <div class="menu">
+
+        <a href="/">📊 Dashboard</a>
+
+        <a href="/ingreso">
+            📥 Ingreso Mercadería
+        </a>
+
+        <a href="/nuevo">
+            📦 Repuestos
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+
+<div class="main">
+
+    <h1>Ingreso de Mercadería</h1>
+
+    <!-- DATOS DOCUMENTO -->
+
+    <div class="card">
+
+        <h2>Datos del Documento</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Fecha</label>
+                <input type="date" name="fecha">
+            </div>
+
+            <div>
+                <label>RUC</label>
+                <input
+                    type="text"
+                    name="ruc"
+                    maxlength="11"
+                    placeholder="Ingrese RUC">
+            </div>
+
+            <div>
+                <label>Razón Social</label>
+                <input
+                    type="text"
+                    name="razon_social"
+                    readonly
+                    placeholder="Se completará automáticamente">
+            </div>
+
+            <div>
+                <label>Tipo Documento</label>
+
+                <select name="tipo_documento">
+
+                    <option>Factura</option>
+                    <option>Boleta</option>
+                    <option>Guía</option>
+
+                </select>
+
+            </div>
+
+            <div>
+                <label>Número Documento</label>
+                <input
+                    type="text"
+                    name="numero_documento">
+            </div>
+
+            <div>
+                <label>Observación</label>
+                <input
+                    type="text"
+                    name="observacion">
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- AGREGAR REPUESTO -->
+
+    <div class="card">
+        <h2>Agregar Repuesto</h2>
+
+        <div class="form-grid">
+
+            <div>
+
+                <label>Marca Vehículo</label>
+
+                <select name="marca_vehiculo">
+
+                    <option value="">
+                        Seleccionar Marca
+                    </option>
+
+                    <option>Toyota</option>
+                    <option>Hyundai</option>
+                    <option>Kia</option>
+                    <option>Nissan</option>
+                    <option>Chevrolet</option>
+                    <option>Suzuki</option>
+                    <option>Mazda</option>
+                    <option>Mitsubishi</option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label>Buscar Repuesto</label>
+
+                <input
+                    type="text"
+                    name="buscar_repuesto"
+                    placeholder="Código interno, OEM o descripción">
+
+            </div>
+
+            <div>
+
+                <label>Cantidad</label>
+
+                <input
+                    type="number"
+                    name="cantidad"
+                    min="1">
+
+            </div>
+
+            <div>
+
+                <label>Costo Compra</label>
+
+                <input
+                    type="number"
+                    name="costo_compra"
+                    step="0.01">
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <button class="btn">
+            Agregar
+        </button>
+
+    </div>
+
+    <br>
+
+    <!-- DETALLE INGRESO -->
+
+    <div class="card">
+
+        <h2>Detalle del Ingreso</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Código</th>
+
+                <th>OEM</th>
+
+                <th>Descripción</th>
+
+                <th>Marca Vehículo</th>
+
+                <th>Cantidad</th>
+
+                <th>Costo Compra</th>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <button class="btn">
+        Guardar Ingreso
+    </button>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

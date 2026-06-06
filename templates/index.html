@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Dashboard Servimotor</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/estilo.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ===================================== -->
+<!-- MENU LATERAL -->
+<!-- ===================================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        SERVIMOTOR
+    </div>
+
+    <div class="menu">
+
+        <a href="/">📊 Dashboard</a>
+
+        <!-- OPERACIONES -->
+
+        <button class="accordion">
+            ▶ Operaciones
+        </button>
+
+        <div class="submenu">
+
+            <a href="/ingreso">
+                📥 Ingreso de Mercadería
+            </a>
+
+            <a href="#">
+                📤 Salida de Mercadería
+            </a>
+
+            <a href="/stock">
+                📋 Consulta de Stock
+            </a>
+
+        </div>
+
+        <!-- MAESTROS -->
+
+        <button class="accordion">
+            ▶ Maestros
+        </button>
+
+        <div class="submenu">
+
+            <a href="/nuevo">
+                📦 Registrar Repuestos
+            </a>
+
+            <a href="/proveedores">
+                🚚 Proveedores
+            </a>
+
+        </div>
+
+        <!-- REPORTES -->
+
+        <button class="accordion">
+            ▶ Reportes
+        </button>
+
+        <div class="submenu">
+
+            <a href="#">
+                📊 Kardex
+            </a>
+
+            <a href="#">
+                💰 Inventario Valorizado
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- CONTENIDO PRINCIPAL -->
+<!-- ===================================== -->
+
+<div class="main">
+
+    <h1>Dashboard Ejecutivo</h1>
+
+    <br>
+
+    <!-- KPI -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Valor Inventario</h3>
+            <span>
+                S/ {{ "{:,.2f}".format(valor_inventario) }}
+            </span>
+        </div>
+
+        <div class="card">
+            <h3>Total SKU</h3>
+            <span>
+                {{ total_repuestos }}
+            </span>
+        </div>
+
+        <div class="card">
+            <h3>Stock Crítico</h3>
+            <span>
+                {{ stock_critico }}
+            </span>
+        </div>
+
+        <div class="card">
+            <h3>Unidades Totales</h3>
+            <span>
+                {{ unidades_totales }}
+            </span>
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- ALERTAS -->
+
+    <div class="card">
+
+        <h2>⚠ Repuestos con Stock Crítico</h2>
+
+        <br>
+
+        <table>
+
+            <tr>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th>Stock</th>
+                <th>Stock Mínimo</th>
+            </tr>
+
+            {% for item in repuestos %}
+
+                {% if item.stock <= item.stock_minimo %}
+
+                <tr>
+
+                    <td>{{ item.codigo }}</td>
+
+                    <td>{{ item.descripcion }}</td>
+
+                    <td>{{ item.stock }}</td>
+
+                    <td>{{ item.stock_minimo }}</td>
+
+                </tr>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <!-- INVENTARIO -->
+
+<div class="card">
+
+    <h2>📦 Inventario Registrado</h2>
+
+    <br>
+
+    <table>
+
+        <tr>
+            <th>Código</th>
+            <th>OEM</th>
+            <th>Descripción</th>
+            <th>Categoría</th>
+            <th>Unidad</th>
+            <th>Stock</th>
+            <th>Costo Unitario</th>
+            <th>Valor Inventario</th>
+        </tr>
+
+        {% for item in repuestos %}
+
+        <tr>
+
+            <td>{{ item.codigo }}</td>
+
+            <td>{{ item.codigo_oem }}</td>
+
+            <td>{{ item.descripcion }}</td>
+
+            <td>{{ item.categoria }}</td>
+
+            <td>{{ item.unidad_medida }}</td>
+
+            <td>{{ item.stock }}</td>
+
+            <td>
+                S/ {{ "{:,.2f}".format(item.costo_unitario) }}
+            </td>
+
+            <td>
+                S/ {{ "{:,.2f}".format(item.stock * item.costo_unitario) }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const accordions = document.querySelectorAll(".accordion");
+
+    accordions.forEach(function(btn){
+
+        btn.addEventListener("click", function(){
+
+            const submenu = this.nextElementSibling;
+
+            document.querySelectorAll(".submenu").forEach(function(item){
+
+                if(item !== submenu){
+                    item.style.display = "none";
+                }
+
+            });
+
+            document.querySelectorAll(".accordion").forEach(function(item){
+
+                if(item !== btn){
+                    item.innerHTML =
+                        item.innerHTML.replace("▼","▶");
+                }
+
+            });
+
+            if(submenu.style.display === "block"){
+
+                submenu.style.display = "none";
+
+                this.innerHTML =
+                    this.innerHTML.replace("▼","▶");
+
+            }else{
+
+                submenu.style.display = "block";
+
+                this.innerHTML =
+                    this.innerHTML.replace("▶","▼");
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
+

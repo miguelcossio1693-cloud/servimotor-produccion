@@ -1,0 +1,235 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+body{
+    background:#f3f4f6;
+    color:#1f2937;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    color:white;
+    padding:20px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:30px;
+    padding-bottom:15px;
+    border-bottom:1px solid #374151;
+}
+
+.menu h4{
+    margin-top:20px;
+    margin-bottom:10px;
+    color:#9ca3af;
+    font-size:14px;
+    text-transform:uppercase;
+}
+
+.menu a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:5px;
+    transition:.3s;
+}
+
+.menu a:hover{
+    background:#2563eb;
+}
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+/* =========================
+   TITULOS
+========================= */
+
+h1{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+/* =========================
+   KPI DASHBOARD
+========================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.card h3{
+    font-size:14px;
+    color:#6b7280;
+    margin-bottom:10px;
+}
+
+.card span{
+    font-size:30px;
+    font-weight:bold;
+    color:#111827;
+}
+
+/* =========================
+   TABLAS
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    text-align:left;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+tr:hover{
+    background:#f9fafb;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+label{
+    font-size:14px;
+    font-weight:600;
+    color:#374151;
+}
+
+input,
+select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+/* =========================
+   TARJETAS DE SECCION
+========================= */
+
+.section-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+/* =========================
+   MENU DESPLEGABLE
+========================= */
+
+.accordion{
+    width:100%;
+    background:none;
+    border:none;
+    color:white;
+    text-align:left;
+    padding:12px;
+    cursor:pointer;
+    font-size:15px;
+    border-radius:8px;
+    margin-bottom:5px;
+    transition:0.3s;
+}
+
+.accordion:hover{
+    background:#2563eb;
+}
+
+.submenu{
+    display:none;
+    padding-left:15px;
+}
+
+.submenu a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:10px;
+    font-size:14px;
+    border-radius:6px;
+}
+
+.submenu a:hover{
+    background:#374151;
+}

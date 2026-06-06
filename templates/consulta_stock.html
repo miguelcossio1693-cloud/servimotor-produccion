@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Consulta de Stock</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/estilo.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENU LATERAL -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            SERVIMOTOR
+        </div>
+
+        <div class="menu">
+
+            <a href="/">📊 Dashboard</a>
+
+            <a href="/ingreso">
+                📥 Ingreso Mercadería
+            </a>
+
+            <a href="/stock">
+                📋 Consulta de Stock
+            </a>
+
+            <a href="/nuevo">
+                📦 Registrar Repuesto
+            </a>
+
+            <a href="/proveedores">
+                🚚 Proveedores
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <div class="main">
+
+        <h1>Consulta de Stock</h1>
+
+        <br>
+
+        <!-- BUSCADOR -->
+
+        <div class="card">
+
+            <h2>Buscar Repuesto</h2>
+
+            <br>
+
+            <input
+                type="text"
+                id="buscar"
+                placeholder="Buscar por código, OEM o descripción">
+
+        </div>
+
+        <br>
+
+        <!-- RESULTADOS -->
+
+        <div class="card">
+
+            <h2>Inventario Disponible</h2>
+
+            <br>
+
+            <table id="tablaStock">
+
+    <thead>
+
+        <tr>
+
+            <th>Código</th>
+            <th>OEM</th>
+            <th>Descripción</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Años</th>
+            <th>Motor</th>
+            <th>Stock</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for item in repuestos %}
+
+        <tr>
+
+            <td>{{ item.codigo }}</td>
+
+            <td>{{ item.codigo_oem }}</td>
+
+            <td>{{ item.descripcion }}</td>
+
+            <td>{{ item.marca_vehiculo }}</td>
+
+            <td>{{ item.modelo_vehiculo }}</td>
+
+            <td>
+                {{ item.anio_desde }}
+                -
+                {{ item.anio_hasta }}
+            </td>
+
+            <td>{{ item.motor }}</td>
+
+            <td>{{ item.stock }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const buscador = document.getElementById("buscar");
+
+buscador.addEventListener("keyup", function() {
+
+    let filtro = buscador.value.toLowerCase();
+
+    let filas = document.querySelectorAll(
+        "#tablaStock tbody tr"
+    );
+
+    filas.forEach(function(fila){
+
+        let texto = fila.innerText.toLowerCase();
+
+        if(texto.includes(filtro)){
+
+            fila.style.display = "";
+
+        }else{
+
+            fila.style.display = "none";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
